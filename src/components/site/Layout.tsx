@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 
 export function CtaLink({
   to = "/contact",
-  children = "Let's have a conversation",
+  children = "Get in touch",
   variant = "solid",
   className,
 }: {
@@ -119,7 +119,7 @@ export function SiteFooter() {
           <p className="mt-2 text-sm opacity-70">{SITE.descriptor}</p>
         </div>
         <nav aria-label="Footer">
-          <p className="eyebrow mb-4 !text-ink-foreground/60">Pages</p>
+          <p className="mb-4 text-sm font-medium">Pages</p>
           <ul className="space-y-2 text-sm">
             {NAV.map((n) => (
               <li key={n.to}>
@@ -131,7 +131,7 @@ export function SiteFooter() {
           </ul>
         </nav>
         <div>
-          <p className="eyebrow mb-4 !text-ink-foreground/60">Contact</p>
+          <p className="mb-4 text-sm font-medium">Contact</p>
           <a href={`mailto:${SITE.email}`} className="link-underline text-sm">
             {SITE.email}
           </a>
@@ -159,36 +159,10 @@ export function SiteFooter() {
   );
 }
 
-/** Numbered section label — the site's small technical motif. */
-export function Eyebrow({ n, children }: { n?: string; children: ReactNode }) {
-  return (
-    <p className="eyebrow flex items-center gap-3">
-      {n && <span className="text-terracotta">{n}</span>}
-      <span className="h-px w-8 bg-primary/40" aria-hidden />
-      {children}
-    </p>
-  );
-}
-
-export function PageIntro({
-  eyebrow,
-  title,
-  children,
-}: {
-  eyebrow: string;
-  title: ReactNode;
-  children: ReactNode;
-}) {
+export function PageIntro({ title, children }: { title: ReactNode; children: ReactNode }) {
   return (
     <section className="relative overflow-hidden border-b">
-      <div
-        className="grid-paper pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent)]"
-        aria-hidden
-      />
       <div className="relative mx-auto grid max-w-6xl gap-10 px-6 pb-20 pt-20 md:grid-cols-12 md:pt-28">
-        <div className="md:col-span-12">
-          <Eyebrow>{eyebrow}</Eyebrow>
-        </div>
         <h1 className="text-5xl md:col-span-7 md:text-6xl lg:text-7xl">{title}</h1>
         <div className="prose-body md:col-span-5 md:pt-3">{children}</div>
       </div>

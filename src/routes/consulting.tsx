@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { ClosingCta, Eyebrow, PageIntro } from "@/components/site/Layout";
+import { ClosingCta, PageIntro } from "@/components/site/Layout";
 import { pageHead } from "@/lib/site";
 
 export const Route = createFileRoute("/consulting")({
@@ -14,13 +14,11 @@ export const Route = createFileRoute("/consulting")({
 });
 
 function Offering({
-  n,
   name,
   headline,
   children,
   aside,
 }: {
-  n: string;
   name: string;
   headline: string;
   children: ReactNode;
@@ -30,7 +28,6 @@ function Offering({
     <section className="border-b">
       <div className="mx-auto grid max-w-6xl gap-10 px-6 py-24 md:grid-cols-12">
         <div className="md:col-span-6">
-          <p className="font-mono text-sm text-terracotta">{n}</p>
           <h2 className="mt-3 text-4xl md:text-5xl">{name}</h2>
           <p className="mt-5 max-w-lg text-2xl leading-snug text-muted-foreground md:text-[1.65rem]">
             {headline}
@@ -67,7 +64,7 @@ const STEPS = [
 const MODELS = [
   {
     t: "Review and roadmap",
-    d: "I independently review the organization, identify opportunities for improvement and provide a practical roadmap. Your team takes ownership of implementation.",
+    d: "I independently review the organization and provide a roadmap you can act on. Your team takes ownership of implementation.",
   },
   {
     t: "Review and leadership coaching",
@@ -86,30 +83,29 @@ const MODELS = [
 function Consulting() {
   return (
     <>
-      <PageIntro eyebrow="Consulting" title="Engineering organizations are complex.">
+      <PageIntro title="Engineering organizations are complex.">
         <p>
           The challenges they face rarely exist in isolation, and the things that appear to be
           causing problems aren't always the things that need fixing.
         </p>
         <p>
-          I work with engineering leaders and their teams to understand what's happening, identify
-          opportunities for improvement and put practical changes into place.
+          I work with engineering leaders and their teams to understand what's happening and put
+          workable changes into place.
         </p>
         <p>
-          Sometimes that starts with a broader review. Sometimes there's already a clear challenge
-          to tackle. And sometimes the most valuable thing I can offer is an experienced perspective
-          and someone to work through difficult decisions with.
+          That might start with a broader review, or from a challenge you've already identified. Or
+          the most valuable thing I can offer may simply be an experienced perspective and someone
+          to work through difficult decisions with.
         </p>
       </PageIntro>
 
       <Offering
-        n="01"
         name="Engineering Organizational Reviews"
         headline="A fresh perspective on how your engineering organization works."
         aside={
           <div className="mt-6 grid gap-12 border-t pt-12 md:grid-cols-2">
             <div>
-              <p className="eyebrow">A review can explore</p>
+              <p className="text-sm font-medium">A review can explore</p>
               <ul className="mt-6 divide-y border-y">
                 {AREAS.map((a) => (
                   <li key={a} className="flex items-start gap-3 py-3 text-[0.95rem]">
@@ -120,7 +116,7 @@ function Consulting() {
               </ul>
             </div>
             <div>
-              <p className="eyebrow">The typical process</p>
+              <p className="text-sm font-medium">The typical process</p>
               <ol className="mt-6 space-y-0">
                 {STEPS.map((s, i) => (
                   <li key={s} className="relative flex gap-5 pb-6 last:pb-0">
@@ -154,39 +150,37 @@ function Consulting() {
         </p>
         <p>
           I work with leaders and the people closest to the work to understand the challenges,
-          explore their underlying causes and identify practical ways forward.
+          explore their underlying causes and agree on what to do about them.
         </p>
         <p>
           The aim isn't to produce a lengthy report full of generic recommendations. It's to develop
-          a clear understanding of what's happening and a prioritized roadmap of improvements that
-          make sense for your organization.
+          a clear understanding of what's happening and a prioritized roadmap that makes sense for
+          your organization.
         </p>
       </Offering>
 
       <Offering
-        n="02"
         name="Targeted Improvements"
         headline="Sometimes you know what needs fixing. You just need help getting it over the line."
       >
         <p>Not every challenge requires a full organizational review.</p>
         <p>
-          Sometimes there's already a clear understanding of what's not working, but finding the
-          time, experience or momentum to address it is difficult.
+          There may already be a clear understanding of what's not working, but finding the time,
+          experience or momentum to address it is difficult.
         </p>
         <p>
-          I work with engineering leaders and teams to tackle specific challenges, explore potential
-          improvements and put better ways of working into practice.
+          I work with engineering leaders and teams to tackle a specific challenge and put the
+          improvement into practice.
         </p>
         <p>
           This might involve improving planning and prioritization, addressing collaboration
           challenges, introducing clearer ownership or helping a team move away from an ineffective
           process.
         </p>
-        <p>The focus is on practical progress, not introducing change for its own sake.</p>
+        <p>The focus is on progress, not introducing change for its own sake.</p>
       </Offering>
 
       <Offering
-        n="03"
         name="Leadership Consulting & Coaching"
         headline="A trusted sounding board for engineering leaders."
       >
@@ -199,9 +193,8 @@ function Consulting() {
           help you work through a situation objectively.
         </p>
         <p>
-          I work with engineering leaders as an experienced sounding board, helping them understand
-          challenges, explore options, make decisions and develop the confidence to drive meaningful
-          improvements.
+          I work with engineering leaders as a sounding board, helping them understand challenges,
+          weigh options, make decisions and act with more confidence.
         </p>
         <p>
           This can include navigating organizational change, developing teams, handling difficult
@@ -210,10 +203,9 @@ function Consulting() {
         </p>
       </Offering>
 
-      <section className="grid-paper border-b">
+      <section className="border-b">
         <div className="mx-auto max-w-6xl px-6 py-24">
-          <Eyebrow n="04">Engagements</Eyebrow>
-          <h2 className="mt-6 text-4xl md:text-5xl">Different ways of working together</h2>
+          <h2 className="text-4xl md:text-5xl">Different ways of working together</h2>
           <div className="prose-body mt-6 max-w-xl">
             <p>There's no single way to approach these challenges.</p>
             <p>
@@ -221,9 +213,8 @@ function Consulting() {
             </p>
           </div>
           <div className="mt-14 grid gap-px border bg-border sm:grid-cols-2">
-            {MODELS.map((m, i) => (
+            {MODELS.map((m) => (
               <div key={m.t} className="bg-background p-8">
-                <p className="font-mono text-xs text-terracotta">{String.fromCharCode(65 + i)}</p>
                 <h3 className="mt-3 text-2xl">{m.t}</h3>
                 <p className="mt-3 leading-relaxed text-muted-foreground">{m.d}</p>
               </div>
@@ -234,12 +225,8 @@ function Consulting() {
 
       <ClosingCta title="Not sure which approach makes sense?">
         <p>
-          That's completely fine. We can start with a conversation, understand what you're working
-          through and decide together what would be most useful.
-        </p>
-        <p>
-          I believe in working with organizations where there's a genuine opportunity to bring value
-          and mutual confidence that we can make a difference.
+          Most engagements combine elements of the offerings above. Write to me about your situation
+          and we'll work out the shape of the work together.
         </p>
       </ClosingCta>
     </>

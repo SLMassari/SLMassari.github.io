@@ -6,7 +6,7 @@
 
 /*
  * Samuel Massari — design system.
- * Warm ivory paper, charcoal ink, olive/sage accent, restrained terracotta.
+ * Neutral gray paper, charcoal ink, sage accent, restrained terracotta.
  * Editorial serif (DM Serif Display) + clean sans (DM Sans).
  */
 
@@ -46,27 +46,27 @@
 
 :root {
   --radius: 0.25rem;
-  --background: oklch(0.975 0.012 85);
-  --foreground: oklch(0.24 0.008 60);
-  --card: oklch(0.955 0.016 85);
-  --card-foreground: oklch(0.24 0.008 60);
-  --popover: oklch(0.975 0.012 85);
-  --popover-foreground: oklch(0.24 0.008 60);
+  --background: oklch(0.972 0.002 264);
+  --foreground: oklch(0.24 0.004 264);
+  --card: oklch(0.95 0.002 264);
+  --card-foreground: oklch(0.24 0.004 264);
+  --popover: oklch(0.972 0.002 264);
+  --popover-foreground: oklch(0.24 0.004 264);
   --primary: oklch(0.47 0.06 120);
-  --primary-foreground: oklch(0.975 0.012 85);
-  --secondary: oklch(0.93 0.02 100);
-  --secondary-foreground: oklch(0.3 0.03 120);
-  --muted: oklch(0.94 0.014 85);
-  --muted-foreground: oklch(0.46 0.012 60);
+  --primary-foreground: oklch(0.972 0.002 264);
+  --secondary: oklch(0.93 0.002 264);
+  --secondary-foreground: oklch(0.3 0.004 264);
+  --muted: oklch(0.94 0.002 264);
+  --muted-foreground: oklch(0.46 0.005 264);
   --accent: oklch(0.9 0.035 115);
   --accent-foreground: oklch(0.3 0.04 120);
   --terracotta: oklch(0.56 0.11 40);
-  --ink: oklch(0.24 0.008 60);
-  --ink-foreground: oklch(0.95 0.014 85);
+  --ink: oklch(0.24 0.004 264);
+  --ink-foreground: oklch(0.95 0.002 264);
   --destructive: oklch(0.55 0.18 27);
   --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.86 0.016 80);
-  --input: oklch(0.86 0.016 80);
+  --border: oklch(0.86 0.002 264);
+  --input: oklch(0.86 0.002 264);
   --ring: oklch(0.47 0.06 120);
 }
 
@@ -84,7 +84,9 @@
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
-  h1, h2, h3 {
+  h1,
+  h2,
+  h3 {
     font-family: var(--font-serif);
     font-weight: 400;
     letter-spacing: -0.01em;
@@ -97,23 +99,6 @@
   ::selection {
     background: var(--color-accent);
   }
-}
-
-/* Small monospaced label used as a technical counterpoint to the serif */
-@utility eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-primary);
-}
-
-/* Faint engineering grid */
-@utility grid-paper {
-  background-image:
-    linear-gradient(to right, color-mix(in oklab, var(--color-foreground) 6%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in oklab, var(--color-foreground) 6%, transparent) 1px, transparent 1px);
-  background-size: 32px 32px;
 }
 
 @utility prose-body {

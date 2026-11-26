@@ -17,7 +17,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 function NotFoundComponent() {
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col justify-center px-6 py-28">
-      <p className="eyebrow">Error 404</p>
+      <p className="text-sm font-medium text-muted-foreground">Error 404</p>
       <h1 className="mt-6 max-w-2xl text-5xl md:text-6xl">This page doesn't seem to exist.</h1>
       <p className="prose-body mt-6 max-w-lg">
         It may have moved, or the link might be out of date. The rest of the site is just a click
@@ -82,7 +82,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Samuel Massari helps engineering organizations and their leaders build better ways of working.",
       },
       { name: "author", content: "Samuel Massari" },
-      { name: "theme-color", content: "#f7f3ea" },
+      { name: "theme-color", content: "#f6f6f7" },
       { property: "og:site_name", content: "Samuel Massari" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

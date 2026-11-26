@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ClosingCta, Eyebrow, PageIntro } from "@/components/site/Layout";
+import { ClosingCta, PageIntro } from "@/components/site/Layout";
 import { pageHead } from "@/lib/site";
 
 export const Route = createFileRoute("/about")({
@@ -52,7 +52,7 @@ const TIMELINE = [
 function About() {
   return (
     <>
-      <PageIntro eyebrow="About" title="I've always enjoyed finding ways to make things better.">
+      <PageIntro title="I've always enjoyed finding ways to make things better.">
         <p>
           I'm Samuel Massari. I've spent my career in and around software engineering, gradually
           moving from building software to building teams, developing leaders and helping
@@ -72,34 +72,9 @@ function About() {
 
       {/* Best passer */}
       <section className="relative overflow-hidden bg-primary text-primary-foreground">
-        <svg
-          className="pointer-events-none absolute -right-24 top-1/2 h-[520px] w-[520px] -translate-y-1/2 opacity-15"
-          viewBox="0 0 200 200"
-          aria-hidden
-        >
-          <circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" />
-          <circle
-            cx="100"
-            cy="100"
-            r="60"
-            fill="none"
-            stroke="currentColor"
-            strokeDasharray="3 5"
-          />
-          <path
-            d="M20 160 Q100 20 180 60"
-            fill="none"
-            stroke="currentColor"
-            strokeDasharray="6 6"
-          />
-          <circle cx="180" cy="60" r="5" fill="currentColor" />
-        </svg>
         <div className="relative mx-auto grid max-w-6xl gap-12 px-6 py-24 md:grid-cols-12">
           <div className="md:col-span-6">
-            <p className="eyebrow !text-primary-foreground/70">A philosophy</p>
-            <h2 className="mt-6 text-5xl md:text-6xl">
-              The best passer <em>on the team.</em>
-            </h2>
+            <h2 className="text-5xl md:text-6xl">The best passer on the team.</h2>
           </div>
           <div className="space-y-5 text-lg leading-relaxed opacity-90 md:col-span-5 md:col-start-8">
             <p>I've always joked that I was the best passer on the team.</p>
@@ -126,15 +101,13 @@ function About() {
 
       {/* Timeline */}
       <section className="mx-auto max-w-6xl px-6 py-24">
-        <Eyebrow n="01">Career</Eyebrow>
-        <h2 className="mt-6 max-w-3xl text-4xl md:text-5xl">
+        <h2 className="max-w-3xl text-4xl md:text-5xl">
           From software engineering to organizational leadership
         </h2>
         <ol className="mt-16 space-y-0">
-          {TIMELINE.map((t, i) => (
+          {TIMELINE.map((t) => (
             <li key={t.org} className="grid gap-6 border-t py-12 md:grid-cols-12">
               <div className="md:col-span-4">
-                <p className="font-mono text-xs text-terracotta">Chapter 0{i + 1}</p>
                 <h3 className="mt-2 text-3xl">{t.org}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">{t.role}</p>
               </div>
@@ -151,58 +124,43 @@ function About() {
       {/* Phorest case study */}
       <section className="border-y bg-card">
         <div className="mx-auto max-w-6xl px-6 py-24">
-          <Eyebrow n="02">In practice</Eyebrow>
-          <h2 className="mt-6 text-4xl md:text-5xl">Putting it into practice</h2>
+          <h2 className="text-4xl md:text-5xl">Putting it into practice</h2>
           <p className="prose-body mt-6 max-w-2xl">
             After relocating to Italy, I joined Phorest Salon Software as an Engineering Manager.
           </p>
-          <div className="mt-14 grid gap-px bg-border md:grid-cols-3">
-            <article className="bg-background p-8">
-              <p className="eyebrow">The challenge</p>
-              <div className="mt-5 space-y-4 leading-relaxed text-muted-foreground">
-                <p>
-                  One of the teams I took responsibility for was among the company's busiest, but
-                  was also considered one of its least performant.
-                </p>
-                <p>
-                  The team was made up of highly skilled, experienced engineers. The challenge
-                  wasn't a lack of ability, but a lack of shared direction, clear priorities and an
-                  environment that allowed them to focus on the work that mattered most.
-                </p>
-              </div>
-            </article>
-            <article className="bg-background p-8">
-              <p className="eyebrow">The approach</p>
-              <div className="mt-5 space-y-4 leading-relaxed text-muted-foreground">
-                <p>
-                  Working closely with a new Product Manager and the team, I focused on creating
-                  greater clarity, removing unnecessary friction and building an environment where
-                  people felt heard and empowered to improve things.
-                </p>
-                <p>
-                  We started by understanding what was getting in the team's way, listening to the
-                  people closest to the problems and making practical improvements that built trust
-                  and momentum.
-                </p>
-              </div>
-            </article>
-            <article className="bg-background p-8">
-              <p className="eyebrow">The outcome</p>
-              <div className="mt-5 space-y-4 leading-relaxed text-muted-foreground">
-                <p className="font-serif text-xl leading-snug text-foreground">
-                  Over approximately six months, the team transformed from one of the company's
-                  least performant to one of its strongest-performing teams.
-                </p>
-                <p>
-                  More importantly, we built a team that could operate reliably, deliver
-                  high-quality work and continue improving itself.
-                </p>
-              </div>
-            </article>
+          <div className="mt-12 grid gap-10 md:grid-cols-12">
+            <div className="prose-body md:col-span-7">
+              <p>
+                One of the teams I took responsibility for was among the company's busiest, but was
+                also considered one of its least performant.
+              </p>
+              <p>
+                The team was made up of highly skilled, experienced engineers. The challenge wasn't
+                a lack of ability, but a lack of shared direction, clear priorities and an
+                environment that allowed them to focus on the work that mattered most.
+              </p>
+              <p>
+                Working closely with a new Product Manager and the team, I focused on creating
+                greater clarity, removing unnecessary friction and building an environment where
+                people felt heard and empowered to improve things. We started by understanding what
+                was getting in the team's way, listening to the people closest to the problems and
+                making changes that built trust and momentum.
+              </p>
+            </div>
+            <div className="md:col-span-5">
+              <p className="font-serif text-2xl leading-snug text-foreground">
+                Over approximately six months, the team transformed from one of the company's least
+                performant to one of its strongest-performing teams.
+              </p>
+              <p className="mt-6 leading-relaxed text-muted-foreground">
+                More importantly, we built a team that could operate reliably, deliver high-quality
+                work and continue improving itself.
+              </p>
+              <p className="mt-8 border-l-2 border-terracotta pl-5 font-serif text-xl text-primary">
+                It was a great example of the approach I'd been developing throughout my career.
+              </p>
+            </div>
           </div>
-          <p className="mt-10 max-w-2xl font-serif text-2xl text-primary">
-            It was a great example of the approach I'd been developing throughout my career.
-          </p>
         </div>
       </section>
 
@@ -237,12 +195,12 @@ function About() {
           <p>I'd like to share those experiences with more organizations and individuals.</p>
           <p>
             I enjoy working with people who are curious, open to challenging how things are done and
-            interested in making meaningful improvements.
+            interested in changing how their organizations work.
           </p>
           <p>
-            Sometimes that means helping an organization understand why things aren't working.
-            Sometimes it's supporting an experienced leader through a difficult challenge. And
-            sometimes it's helping an engineer discover what it means to become a manager.
+            That can mean helping an organization understand why things aren't working, supporting
+            an experienced leader through a difficult challenge, or helping an engineer discover
+            what it means to become a manager.
           </p>
           <p>Whatever the challenge, I enjoy helping people find a better way forward.</p>
         </div>
