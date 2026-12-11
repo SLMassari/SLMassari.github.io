@@ -58,7 +58,7 @@ export function SiteHeader() {
       <div className="mx-auto flex h-18 max-w-6xl items-center justify-between px-6 py-5">
         <Wordmark />
         <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
-          {NAV.slice(0, 4).map((n) => (
+          {NAV.slice(0, 5).map((n) => (
             <Link
               key={n.to}
               to={n.to}

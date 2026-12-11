@@ -6,6 +6,7 @@ export const SITE = {
   email: "samuel@samuelmassari.com",
   linkedin: "https://www.linkedin.com/in/samuel-massari/",
   photo: "/images/samuel-massari-speaking.jpg",
+  rss: "/feed.xml",
 };
 
 export const NAV = [
@@ -13,22 +14,41 @@ export const NAV = [
   { to: "/about", label: "About" },
   { to: "/consulting", label: "Consulting" },
   { to: "/mentorship", label: "Mentorship" },
+  { to: "/writing", label: "Writing" },
   { to: "/contact", label: "Contact" },
 ] as const;
 
+export type PageHeadOptions = {
+  /** `article` on a post, `website` everywhere else. */
+  type?: "website" | "article" | undefined;
+  /** Path or absolute URL for the social preview; the site photo by default. */
+  image?: string | undefined;
+  /** ISO date, for `article:published_time`. */
+  publishedTime?: string | undefined;
+};
+
 /** Builds per-page head metadata with canonical URLs on samuelmassari.com. */
-export function pageHead(path: string, title: string, description: string) {
+export function pageHead(
+  path: string,
+  title: string,
+  description: string,
+  options: PageHeadOptions = {},
+) {
   const url = `${SITE.url}${path === "/" ? "" : path}`;
-  const image = `${SITE.url}${SITE.photo}`;
+  const imageSource = options.image ?? SITE.photo;
+  const image = imageSource.startsWith("http") ? imageSource : `${SITE.url}${imageSource}`;
   return {
     meta: [
       { title },
       { name: "description", content: description },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
+      { property: "og:type", content: options.type ?? "website" },
       { property: "og:url", content: url },
       { property: "og:image", content: image },
+      ...(options.publishedTime
+        ? [{ property: "article:published_time", content: options.publishedTime }]
+        : []),
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },

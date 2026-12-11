@@ -42,12 +42,16 @@ jobs:
             exit 1
           fi
           echo "Static output: $OUT"
-          for page in about consulting mentorship contact; do
+          for page in about consulting mentorship contact writing; do
             if [ ! -f "$OUT/$page/index.html" ]; then
               echo "Missing prerendered page: $page" >&2
               exit 1
             fi
           done
+          if [ ! -f "$OUT/feed.xml" ]; then
+            echo "Missing feed: $OUT/feed.xml" >&2
+            exit 1
+          fi
           mkdir -p site && cp -r "$OUT"/. site/
           cp public/CNAME site/CNAME
           # The archived 2019-2026 portfolio lives in archive/ for the record but

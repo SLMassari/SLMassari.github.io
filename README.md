@@ -11,12 +11,15 @@ deploy workflow does not copy it into the site, so it is not reachable at
 
 ## Layout
 
-| Path | Description |
-| --- | --- |
-| `src/` | The current site — TanStack Start routes, components, and design system |
-| `public/` | Static assets served as-is (`images/`, `favicon.svg`, `robots.txt`, `CNAME`) |
-| `archive/` | The original portfolio site, preserved unchanged in the repository and not published (see [`archive/README.md`](archive/README.md)) |
-| `.github/workflows/deploy.yml` | Builds the site and publishes it to GitHub Pages |
+| Path                           | Description                                                                                                                         |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `src/`                         | The current site — TanStack Start routes, components, and design system                                                             |
+| `src/content/writing/`         | Markdown posts; see [`WRITING.md`](WRITING.md)                                                                                      |
+| `scripts/build-feed.ts`        | Writes `/feed.xml` after the build, from the same posts                                                                             |
+| `docs/adr/`                    | Decisions that are worth knowing before changing the setup                                                                          |
+| `public/`                      | Static assets served as-is (`images/`, `favicon.svg`, `robots.txt`, `CNAME`)                                                        |
+| `archive/`                     | The original portfolio site, preserved unchanged in the repository and not published (see [`archive/README.md`](archive/README.md)) |
+| `.github/workflows/deploy.yml` | Builds the site and publishes it to GitHub Pages                                                                                    |
 
 ## Stack
 
@@ -48,6 +51,12 @@ host with no server runtime — GitHub Pages in production.
 what gets prerendered. **Adding a page means adding it to that list**, otherwise it will
 not exist in the static build.
 
+Posts are the exception: `/writing` is listed, and the prerenderer follows the links on
+that page, so adding a markdown file to `src/content/writing/` publishes it without
+touching the config. The build also writes `sitemap.xml` (TanStack Start's sitemap
+option) and `/feed.xml` (`scripts/build-feed.ts`, run by `bun run build` after the
+prerender).
+
 `.github/workflows/deploy.yml` runs on every push to `master`: it installs with
 `bun install --frozen-lockfile`, builds, collects the prerendered output into a `site/`
 directory, asserts every page is present, and uploads the result as the GitHub Pages
@@ -56,8 +65,10 @@ artifact.
 ## Project conventions
 
 - All pages are prerendered to static HTML — keep the site free of server functions.
+- Posts are markdown in `src/content/writing/`; the authoring guide is `WRITING.md`.
+  Never write the feed or the sitemap by hand.
 - Images the site shows live in `public/images/` (not CDN pointers) so the Pages build is
-  self-contained.
+  self-contained. Post images go under `public/images/writing/<slug>/`.
 - Shared header, footer, CTA, and section helpers live in
   `src/components/site/Layout.tsx`; per-page metadata comes from `pageHead()` in
   `src/lib/site.ts`.

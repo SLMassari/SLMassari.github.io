@@ -27,4 +27,11 @@ describe("App routing", () => {
 
     expect(canonical.pathname).toBe("/about/");
   });
+
+  it("matches the writing index and a post address", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    expect(router.matchRoutes("/writing").at(-1)?.routeId).not.toBe(rootRouteId);
+    expect(router.matchRoutes("/writing/clarity").at(-1)?.routeId).toBe("/writing/$slug");
+  });
 });
