@@ -1,10 +1,10 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight, Rss } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 import { ClosingCta, PageIntro } from "@/components/site/Layout";
 import { PUBLISHED } from "@/content/writing";
 import { formatPostDate } from "@/lib/format";
-import { SITE, pageHead } from "@/lib/site";
+import { pageHead } from "@/lib/site";
 
 const DESCRIPTION =
   "Essays on engineering leadership, teams and the work of helping organizations find a better way forward.";
@@ -22,15 +22,6 @@ function WritingIndex() {
           I write about engineering leadership, the teams I've worked with and the ideas I keep
           returning to. Some of it is practical, some of it is thinking out loud.
         </p>
-        <p className="mt-5">
-          <a
-            href={SITE.rss}
-            className="link-underline inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-foreground"
-          >
-            <Rss className="h-4 w-4" aria-hidden />
-            Subscribe via RSS
-          </a>
-        </p>
       </PageIntro>
 
       <section className="mx-auto max-w-6xl px-6 py-16 md:py-24">
@@ -42,7 +33,7 @@ function WritingIndex() {
         ) : (
           <ol>
             {PUBLISHED.map((post) => (
-              <li key={post.slug} className="border-t">
+              <li key={post.slug} className="border-t first:border-t-0">
                 <Link
                   to="/writing/$slug"
                   params={{ slug: post.slug }}

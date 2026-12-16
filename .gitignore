@@ -24,6 +24,9 @@ dist-ssr
 .wrangler/
 .dev.vars
 
+# OpenChamber session artifacts (browser screenshots)
+.openchamber/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

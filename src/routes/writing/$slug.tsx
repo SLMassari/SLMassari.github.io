@@ -1,10 +1,9 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 
-import { ClosingCta } from "@/components/site/Layout";
 import { getPublishedPost, mirrorLabel } from "@/content/writing";
 import { formatPostDate } from "@/lib/format";
-import { SITE, pageHead } from "@/lib/site";
+import { pageHead } from "@/lib/site";
 
 export const Route = createFileRoute("/writing/$slug")({
   head: ({ params }) => {
@@ -55,7 +54,7 @@ function PostPage() {
         </div>
       )}
 
-      <div className="mx-auto max-w-3xl px-6 pb-8 pt-14">
+      <div className="mx-auto max-w-3xl px-6 pb-20 pt-14">
         <div className="prose-essay" dangerouslySetInnerHTML={{ __html: post.html }} />
 
         {post.mirrors.length > 0 && (
@@ -83,16 +82,6 @@ function PostPage() {
           </Link>
         </p>
       </div>
-
-      <ClosingCta title="If this touched something you're working through, tell me about it.">
-        <p>
-          Consulting, mentorship or just a conversation —{" "}
-          <a href={`mailto:${SITE.email}`} className="link-underline text-primary">
-            {SITE.email}
-          </a>
-          .
-        </p>
-      </ClosingCta>
     </article>
   );
 }
