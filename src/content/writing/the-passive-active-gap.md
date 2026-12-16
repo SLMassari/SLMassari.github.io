@@ -44,13 +44,13 @@ This also includes what problem you are trying to solve and what is the smallest
 
 This helps to address the problem where your team ends up with increased output and customer requests are still not being met. It also makes it easier to prioritize already committed work against incoming requests.
 
-### How much of your idea of ‘done’ is verifiable
+### How much of my idea of ‘done’ is verifiable?
 
 This could come down to testing, metrics, code reviews, etc. The correct tools will match the problems you're seeing. Bugs won't disappear but building in verification checks lets you have more confidence in your team's output and by extension, their confidence in AI output.
 
 This works to address the robustness problem and tackle the feeling that increased code output is synonymous with increased bug output. If you're also verifying scoping or increasing code review, you can also catch problems where scope creep is causing solutions that are overly complex or inefficient and are costing excessive token usage.
 
-### Where does your team bring up areas of improvement and how effectively do brought-up items get actioned?
+### Where does my team bring up areas of improvement and how effectively do brought-up items get actioned?
 
 This is more fundamental, but good leaders don't necessarily solve team problems. They create an environment where problems can be solved. If this is not a question you have the answer to, bring it up to your team. If the answer is nowhere, create a space where members can comfortably mention observed team issues. Commit to taking reasonable action towards observed issues. The idea is not to solve all of them, but to make attempts visible.
 
