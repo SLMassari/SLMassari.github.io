@@ -20,6 +20,8 @@ export type Post = {
   description: string;
   /** Optional hero image, also used as the social preview. */
   image?: string | undefined;
+  /** What the hero image shows, for screen readers and social previews. */
+  imageAlt?: string | undefined;
   /** Draft posts are left out of the list, the feed, the sitemap and the build. */
   draft: boolean;
   /** Copies published elsewhere, in URL form. */
@@ -48,6 +50,7 @@ function toPost(file: string, raw: string): Post {
   const date = requiredField(data, "date", file);
   const description = requiredField(data, "description", file);
   const image = data["image"];
+  const imageAlt = data["image_alt"];
   const mirrors = data["mirrors"];
 
   if (!ISO_DATE.test(date)) {
@@ -60,6 +63,7 @@ function toPost(file: string, raw: string): Post {
     date,
     description,
     image: image || undefined,
+    imageAlt: imageAlt || undefined,
     draft: data["draft"] === "true",
     mirrors: mirrors
       ? mirrors

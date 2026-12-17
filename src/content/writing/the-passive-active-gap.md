@@ -2,6 +2,8 @@
 title: "The Passive-Active Gap: More Output Doesn't Always Mean More Value"
 date: 2026-12-16
 description: "What happens when an organization gains more capacity to produce than its processes can carry, and three questions leaders can use to close that gap."
+image: /images/writing/the-passive-active-gap/hero.jpg
+image_alt: "Illustration of running shoes and a water bottle left on a track before a hurdle labelled Organizational Readiness"
 mirrors: https://medium.com/@samuel.massari/the-passive-active-gap-more-output-doesnt-always-mean-more-value-samuel-massari-78d3f034469a
 ---
 

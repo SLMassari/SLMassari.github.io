@@ -28,6 +28,8 @@ export type PageHeadOptions = {
   type?: "website" | "article" | undefined;
   /** Path or absolute URL for the social preview; the site photo by default. */
   image?: string | undefined;
+  /** What the image shows, for screen readers and `og:image:alt`. */
+  imageAlt?: string | undefined;
   /** ISO date, for `article:published_time`. */
   publishedTime?: string | undefined;
 };
@@ -51,6 +53,7 @@ export function pageHead(
       { property: "og:type", content: options.type ?? "website" },
       { property: "og:url", content: url },
       { property: "og:image", content: image },
+      ...(options.imageAlt ? [{ property: "og:image:alt", content: options.imageAlt }] : []),
       ...(options.publishedTime
         ? [{ property: "article:published_time", content: options.publishedTime }]
         : []),
@@ -58,6 +61,7 @@ export function pageHead(
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
       { name: "twitter:image", content: image },
+      ...(options.imageAlt ? [{ name: "twitter:image:alt", content: options.imageAlt }] : []),
     ],
     links: [{ rel: "canonical", href: url }],
   };

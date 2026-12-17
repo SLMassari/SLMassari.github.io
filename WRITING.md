@@ -36,6 +36,7 @@ Between two `---` lines at the top of the file, one `key: value` per line.
 | `date`        | yes      | `YYYY-MM-DD`. Sorts the list and the feed; the published date shown.                                                          |
 | `description` | yes      | One sentence for someone deciding whether to click. Used as the list row text, the search description and the feed summary.   |
 | `image`       | no       | Hero image and social preview, e.g. `/images/writing/clarity/offsite.jpg`. Without one, the site photo is the social preview. |
+| `image_alt`   | no       | What the hero image shows, for screen readers and social previews. Falls back to the title.                                   |
 | `draft`       | no       | `true` keeps the post out of the site, the feed and the sitemap.                                                              |
 | `mirrors`     | no       | Copies published elsewhere, comma separated URLs. Renders "Also published on Medium and Substack".                            |
 
@@ -104,7 +105,8 @@ _A caption in italics on the next line._
   as the post.
 - The `image:` frontmatter field is the one big picture at the top of the post
   and the preview when the link is shared. Leave it out if the piece has no
-  obvious picture.
+  obvious picture. Pair it with `image_alt:` describing what is in it — that is
+  also what screen readers and social previews announce.
 
 ## After it is live: sharing
 

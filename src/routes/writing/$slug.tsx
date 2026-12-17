@@ -16,6 +16,7 @@ export const Route = createFileRoute("/writing/$slug")({
     return pageHead(`/writing/${post.slug}`, `${post.title} | Samuel Massari`, post.description, {
       type: "article",
       image: post.image,
+      imageAlt: post.imageAlt,
       publishedTime: post.date,
     });
   },
@@ -52,7 +53,7 @@ function PostPage() {
         <div className="mx-auto max-w-5xl px-6 pt-12">
           <img
             src={post.image}
-            alt=""
+            alt={post.imageAlt ?? post.title}
             className="mx-auto block h-auto w-auto max-w-full rounded-sm md:max-h-[32rem]"
           />
         </div>

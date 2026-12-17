@@ -83,6 +83,15 @@ describe("posts", () => {
     expect(post?.mirrors[1]).toBe("https://a.substack.com/p/x");
   });
 
+  it("carries the hero image and its alt text", () => {
+    const [post] = buildPosts({
+      "./a.md": POST({ image: "/images/writing/a/hero.jpg", image_alt: "A hurdle on a track" }),
+    });
+
+    expect(post?.image).toBe("/images/writing/a/hero.jpg");
+    expect(post?.imageAlt).toBe("A hurdle on a track");
+  });
+
   it("fails the build when a required field is missing", () => {
     expect(() => buildPosts({ "./broken.md": "---\ntitle: A\n---\nBody.\n" })).toThrow(
       /missing "date"/,
