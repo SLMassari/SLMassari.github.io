@@ -2,6 +2,7 @@
 title: "The Passive-Active Gap: More Output Doesn't Always Mean More Value"
 date: 2026-12-16
 description: "What happens when an organization gains more capacity to produce than its processes can carry, and three questions leaders can use to close that gap."
+mirrors: https://medium.com/@samuel.massari/the-passive-active-gap-more-output-doesnt-always-mean-more-value-samuel-massari-78d3f034469a
 ---
 
 As I ramp back up from a hiatus, I've recently been speaking to engineering leaders from across Europe and the US to get a sense of the current landscape. The consensus is that most people are doing their best to keep up with the latest and greatest. This is the kind of thing you'll see on LinkedIn and in articles and you can feel the FOMO creeping in. The part that seems to be missing is the part that has never been flashy online.
