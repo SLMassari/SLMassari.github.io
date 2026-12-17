@@ -18,3 +18,4 @@
 - `/feed.xml` and `sitemap.xml` are generated during `bun run build` — never hand-write them.
 - Images the site shows live in `public/images/` (not CDN pointers) so the GitHub Pages build is self-contained; post images go under `public/images/writing/<slug>/`.
 - Shared header, footer, CTA and section helpers live in `src/components/site/Layout.tsx`; page metadata comes from `pageHead()` in `src/lib/site.ts`.
+- Analytics (Umami, cookieless) is wired once in the root shell, the mailto links and the post route's `useReadDepth`; every new post inherits it automatically. Never add per-page scripts or a second snippet — the only manual publishing step is UTM-tagging mirror links (see WRITING.md).

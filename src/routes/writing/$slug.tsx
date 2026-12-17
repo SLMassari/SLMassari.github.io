@@ -1,7 +1,9 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
+import { useRef } from "react";
 
 import { getPublishedPost, mirrorLabel } from "@/content/writing";
+import { useReadDepth } from "@/hooks/use-read-depth";
 import { formatPostDate } from "@/lib/format";
 import { pageHead } from "@/lib/site";
 
@@ -23,6 +25,8 @@ export const Route = createFileRoute("/writing/$slug")({
 function PostPage() {
   const { slug } = Route.useParams();
   const post = getPublishedPost(slug);
+  const proseRef = useRef<HTMLDivElement>(null);
+  useReadDepth(post?.slug ?? slug, proseRef);
   if (!post) throw notFound();
 
   return (
@@ -55,7 +59,11 @@ function PostPage() {
       )}
 
       <div className="mx-auto max-w-3xl px-6 pb-20 pt-14">
-        <div className="prose-essay" dangerouslySetInnerHTML={{ __html: post.html }} />
+        <div
+          ref={proseRef}
+          className="prose-essay"
+          dangerouslySetInnerHTML={{ __html: post.html }}
+        />
 
         {post.mirrors.length > 0 && (
           <p className="mt-16 border-t pt-6 text-sm text-muted-foreground">
@@ -67,6 +75,8 @@ function PostPage() {
                   href={mirror}
                   className="link-underline text-foreground hover:text-primary"
                   rel="noopener noreferrer"
+                  data-umami-event="mirror-click"
+                  data-umami-event-url={mirror}
                 >
                   {mirrorLabel(mirror)}
                 </a>

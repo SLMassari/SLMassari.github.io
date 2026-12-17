@@ -36,6 +36,8 @@ function Contact() {
             <a
               href={`mailto:${SITE.email}`}
               className="group mt-4 flex items-center justify-between gap-4 break-all font-serif text-2xl hover:text-primary md:text-[1.7rem]"
+              data-umami-event="contact-click"
+              data-umami-event-location="contact-page"
             >
               {SITE.email}
               <ArrowUpRight

@@ -7,6 +7,11 @@ export const SITE = {
   linkedin: "https://www.linkedin.com/in/samuel-massari/",
   photo: "/images/samuel-massari-speaking.jpg",
   rss: "/feed.xml",
+  analytics: {
+    umamiScriptUrl: "https://cloud.umami.is/script.js",
+    umamiWebsiteId: "997ed26f-2933-47b0-ba9a-273aa349f710",
+    domains: "samuelmassari.com,www.samuelmassari.com",
+  },
 };
 
 export const NAV = [

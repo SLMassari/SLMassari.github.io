@@ -11,6 +11,9 @@ How a post gets from a markdown file to samuelmassari.com.
 4. Set `draft: false`, or delete the `draft` line.
 5. Commit to `master`.
 
+_Analytics are automatic: every post records pageviews and read depth the
+moment it's live — nothing to set up per post._
+
 The GitHub Action builds and publishes the site. A minute or two later the post
 is live at `https://samuelmassari.com/writing/your-slug` and in the feed.
 
@@ -108,7 +111,10 @@ _A caption in italics on the next line._
 1. Share the `samuelmassari.com/writing/your-slug` link first. The site is the
    original; other copies are mirrors.
 2. Paste the piece into Medium, Substack or LinkedIn, and open the copy with
-   _"Originally published at samuelmassari.com/writing/your-slug."_
+   _"Originally published at samuelmassari.com/writing/your-slug."_ Use
+   `https://samuelmassari.com/writing/your-slug?utm_source=medium&utm_medium=mirror`
+   when you paste it (swap the source for the platform) — this is how arrivals
+   get attributed.
 3. Where the platform allows it, set that URL as the canonical link for the copy.
 4. Add the mirror URLs to the post's frontmatter so the page says where else it
    appears:

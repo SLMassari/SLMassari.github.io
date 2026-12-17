@@ -119,6 +119,13 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
+        <script
+          defer
+          src={SITE.analytics.umamiScriptUrl}
+          data-website-id={SITE.analytics.umamiWebsiteId}
+          data-domains={SITE.analytics.domains}
+          data-do-not-track="true"
+        />
       </head>
       <body>
         {children}

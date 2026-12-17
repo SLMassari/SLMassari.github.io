@@ -132,7 +132,12 @@ export function SiteFooter() {
         </nav>
         <div>
           <p className="mb-4 text-sm font-medium">Contact</p>
-          <a href={`mailto:${SITE.email}`} className="link-underline text-sm">
+          <a
+            href={`mailto:${SITE.email}`}
+            className="link-underline text-sm"
+            data-umami-event="contact-click"
+            data-umami-event-location="footer"
+          >
             {SITE.email}
           </a>
           <a
@@ -150,6 +155,7 @@ export function SiteFooter() {
       <div className="border-t border-ink-foreground/15">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-6 text-xs opacity-60 sm:flex-row sm:justify-between">
           <span>{SITE.legalName}</span>
+          <span>Anonymous, cookie-free analytics.</span>
           <span>
             © {new Date().getFullYear()} {SITE.name}
           </span>

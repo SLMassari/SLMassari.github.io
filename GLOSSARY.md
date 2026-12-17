@@ -27,3 +27,11 @@ _Avoid_: Syndication, repost, duplicate
 **Feed**:
 The list of published posts that readers subscribe to, at `/feed.xml`.
 _Avoid_: Newsletter, blog feed
+
+**Read Depth**:
+The share of a post's text a reader has visibly passed through — the site's proxy for how much of a piece was actually read.
+_Avoid_: engagement, time on page
+
+**Contact Click**:
+A click on the site's email link, wherever it appears. The moment a reader decides to reach out.
+_Avoid_: conversion, lead
